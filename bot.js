@@ -684,5 +684,13 @@ bot.launch().then(() => {
   console.log('⏰ Напоминания: 09:00 и 18:00');
   console.log('🛑 Ctrl+C для остановки');
 });
+
+// ==================== KEEP-ALIVE для Render.com ====================
+const http = require('http');
+const PORT = process.env.PORT || 10000;
+http.createServer((req, res) => res.end('Bot is running!')).listen(PORT, () => {
+  console.log(`🌐 Keep-alive server on port ${PORT}`);
+});
+
 process.once('SIGINT',  () => { console.log('\n👋 Остановлен.'); bot.stop('SIGINT'); });
 process.once('SIGTERM', () => bot.stop('SIGTERM'));
